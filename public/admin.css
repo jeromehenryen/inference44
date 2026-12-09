@@ -1,0 +1,81 @@
+/* =====================================================================
+   Espace administrateur : une présentation chaleureuse (orange, corail, turquoise) et des boutons arrondis
+   ===================================================================== */
+#adminModal .admin-card{width:min(1120px,96vw);max-height:92vh;overflow:auto;border-radius:28px;padding:22px 24px;background:linear-gradient(180deg,#fff3e1 0,#fffdf9 220px)}
+#adminModal .modal-close{background:#fff;border:2px solid #ffe0b8;color:#c4620a;border-radius:50%;width:38px;height:38px;font-size:22px;line-height:1}
+.login-box{max-width:420px;margin:10px auto;text-align:center}
+.login-box label{text-align:left}
+.login-box .login-emoji{font-size:46px;line-height:1;margin-bottom:6px}
+.login-box h2{margin:0 0 6px}
+
+/* ----- boutons ----- */
+#adminContent .button,#uiDialog .button{border-radius:999px;font-weight:800;padding:10px 18px;transition:transform .12s,box-shadow .12s,background .12s}
+#adminContent .button:hover:not(:disabled){transform:translateY(-2px)}
+#adminContent .button-primary{background:linear-gradient(120deg,#ff9f43,#ff6b6b);color:#fff;border:0;box-shadow:0 8px 18px rgba(255,107,107,.32)}
+#adminContent .button-primary:hover:not(:disabled){box-shadow:0 12px 22px rgba(255,107,107,.42)}
+.button-soft{background:#fff1de;color:#b45309;border:2px solid #ffd9a8;cursor:pointer}
+.button-soft:hover:not(:disabled){background:#ffe6c4}
+.button-danger{background:#ffe9e9;color:#c62828;border:2px solid #ffc9c9;cursor:pointer}
+.button-danger:hover:not(:disabled){background:#ffd7d7}
+.admin-hero .button-soft{background:rgba(255,255,255,.92)}
+#adminContent .button.small{padding:6px 12px;font-size:13px}
+#adminContent .action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.check-row.inline{display:inline-flex;margin:0 4px}
+
+/* ----- en-tête et onglets ----- */
+.admin-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:linear-gradient(120deg,#ffb85c,#ff7e6b 55%,#e84a8a);color:#fff;border-radius:24px;padding:20px 26px;margin:0 36px 16px 0;box-shadow:0 12px 26px rgba(232,74,138,.22)}
+.admin-hero h2{margin:2px 0 4px;color:#fff;font-size:28px}
+.admin-hello{margin:0;font-weight:800;opacity:.95}
+.admin-sub{margin:0;opacity:.95}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.atab{border:2px solid #ffe0b8;background:#fff;color:#7a4a12;border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .12s}
+.atab:hover{transform:translateY(-2px)}
+.atab.active{background:linear-gradient(120deg,#ff9f43,#ff6b6b);color:#fff;border-color:transparent;box-shadow:0 8px 16px rgba(255,107,107,.3)}
+.admin-foot{margin:14px 0 0;color:#8a6a45;font-size:13px}
+
+/* ----- sections ----- */
+.admin-section{background:#fff;border:2px solid #fff0dc;border-radius:22px;padding:16px 20px;margin:0 0 14px;box-shadow:0 6px 18px rgba(240,138,36,.08)}
+.admin-section h3{margin:0 0 10px;font-size:19px}
+.admin-section h3 small{font-size:13px;color:var(--muted);font-weight:700;margin-left:6px}
+.admin-section.level-section{border-left:10px solid var(--lc)}
+.admin-section .filters{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.admin-section .filters{grid-template-columns:1fr 1fr}}
+.admin-note{background:#eef6ff;border:1px solid #cfe3ff;border-radius:14px;padding:10px 14px;color:#244a7c;margin:0 0 14px;line-height:1.45}
+.admin-note.warn{background:#fff4e5;border-color:#ffd9a8;color:#8a4b00}
+.import-card{background:#fffaf0;border:2px dashed #ffbf69;border-radius:18px;padding:14px 18px;margin-top:12px}
+.import-card h4{margin:0 0 6px}.import-card ul{margin:6px 0 10px;padding-left:20px}
+.chip{display:inline-block;background:#fff1de;border:1px solid #ffd9a8;color:#8a4b00;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;margin:2px 2px}
+
+/* ----- indicateurs ----- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+.kpi{border-radius:20px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 18px rgba(35,52,91,.14)}
+.kpi span{font-size:24px;line-height:1}.kpi strong{font-size:32px;line-height:1.05}.kpi small{font-weight:700;opacity:.95}
+.k-blue{background:linear-gradient(135deg,#4f7cff,#7a5cff)}.k-green{background:linear-gradient(135deg,#2fbf8f,#12a594)}
+.k-orange{background:linear-gradient(135deg,#ffb347,#ff8a3d)}.k-pink{background:linear-gradient(135deg,#ff7eb3,#e84a8a)}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+
+/* ----- tableaux ----- */
+#adminContent table.data th{background:#fff4e3;color:#7a4a12;border-bottom:2px solid #ffe0b8}
+#adminContent table.data tbody tr:nth-child(even){background:#fffaf2}
+#adminContent table.data tbody tr:hover{background:#fff1da}
+#adminContent table.data td.num{font-weight:900;color:var(--lc,#c4620a);width:36px}
+#adminContent table.data a.grp{font-weight:800;color:#c4620a;text-decoration:none;border-bottom:2px dotted #ffbf69}
+.lvl-badge{display:inline-block;background:color-mix(in srgb,var(--lc) 16%,#fff);color:var(--lc);border:1px solid color-mix(in srgb,var(--lc) 40%,#fff);border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px;white-space:nowrap}
+
+/* ----- formulaires ----- */
+#adminContent input:focus,#adminContent select:focus,#adminContent textarea:focus{border-color:#ff9f43;box-shadow:0 0 0 3px rgba(255,159,67,.25);outline:none}
+#adminContent .qblock{background:#fffaf2;border:2px solid #ffe3bd;border-radius:18px}
+#adminContent .testbox{background:#f3f8ff;border:2px solid #dbe9ff;border-radius:18px}
+#adminContent .suggest-box{background:#fff7ea;border:2px solid #ffe0b8}
+#uiDialog .ui-dialog-box{border-radius:24px;border-top:8px solid #ff9f43}
+#uiDialog .button-primary{background:linear-gradient(120deg,#ff9f43,#ff6b6b);color:#fff;border:0}
+
+/* ----- génération par l'IA ----- */
+.button-ai{background:linear-gradient(120deg,#8b5cf6,#ec4899);color:#fff;border:0;cursor:pointer;box-shadow:0 8px 18px rgba(139,92,246,.32)}
+#adminContent .button-ai:hover:not(:disabled){box-shadow:0 12px 22px rgba(139,92,246,.42)}
+.gen-card{background:linear-gradient(180deg,#f7f2ff,#fff);border:2px dashed #c4b5fd;border-radius:20px;padding:16px 20px;margin-top:12px}
+.gen-card h4{margin:0 0 6px;font-size:19px}
+.draft-card{background:#fff;border:2px solid #e9defd;border-radius:18px;padding:14px 18px;margin-top:12px}
+.draft-card h4{margin:0 0 8px}
+.draft-text{background:#fbfaff;border-radius:12px;padding:12px 14px;line-height:1.7;margin-bottom:10px}
+.draft-q{margin:8px 0;line-height:1.55}

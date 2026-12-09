@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* Mode intégré : présentation compacte quand la page est affichée dans un cadre (iframe). ?embed=1 le force, ?embed=0 le désactive. */
+(function(){var q=location.search,e=/[?&]embed=0/.test(q)?false:/[?&]embed=1/.test(q)||(function(){try{return window.self!==window.top}catch(x){return true}})();if(e)document.documentElement.classList.add('embedded')})();</script>
+<meta name="description" content="Mission Inférences : défis de lecture pour les cycles 2 et 3.">
+<title>Mission Inférences – Défis de lecture</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">MI</div><div><strong>Mission Inférences</strong><span>Défis de lecture · Cycles 2 et 3</span></div></div>
+  <div class="topbar-actions"><a class="button button-primary hidden" id="fullscreenLink" target="_blank" rel="noopener" href="./">Plein écran ↗</a><button class="button button-quiet" id="adminOpen">Espace administrateur</button></div>
+</header>
+<main>
+  <section class="hero"><div class="hero-copy"><p class="eyebrow">LIRE ENTRE LES LIGNES</p><h1>Prêt·e à relever<br>une <em>mission</em> ?</h1><p>Lis attentivement, cherche les indices et comprends ce que le texte ne dit pas directement.</p></div><div class="hero-art" aria-hidden="true"><div class="art-card card-one">🔎<small>OBSERVER</small></div><div class="art-card card-two">💡<small>COMPRENDRE</small></div><div class="art-card card-three">🏆<small>RÉUSSIR</small></div></div></section>
+  <section class="group-panel" id="groupPanel">
+    <div id="groupSummary" class="group-summary hidden"><span class="gs-emoji" aria-hidden="true">👋</span><div><small>Ton groupe</small><strong id="groupSummaryText"></strong></div><button type="button" class="button button-outline small" id="groupChange">Changer</button></div>
+    <div id="groupFields">
+      <h2 class="group-title">👋 Qui joue aujourd’hui ?</h2>
+      <div class="group-fields">
+        <div><label for="groupLevel">Niveau de la classe</label><select id="groupLevel"></select></div>
+        <div><label for="groupSchool">École</label><input id="groupSchool" maxlength="40" placeholder="Ex. Victor Hugo" autocomplete="off"></div>
+        <div><label for="groupCity">Ville</label><input id="groupCity" maxlength="30" placeholder="Ex. Saint-Nazaire" autocomplete="off"></div>
+        <button class="button button-primary" id="groupSave" type="button">Valider</button>
+      </div>
+      <p class="muted">Le code de ton groupe est : <strong>niveau - école - ville</strong>, par exemple <strong>CE2 - Victor Hugo - Saint-Nazaire</strong>. N’écris aucun nom d’élève : il sert seulement à suivre la progression du groupe.</p>
+    </div>
+    <p id="groupMessage" class="status" aria-live="polite"></p>
+  </section>
+  <section class="level-section"><div class="section-heading"><div><p class="eyebrow">CHOISIS TON PARCOURS</p><h2>Les missions</h2></div><span class="small-note" id="levelCount"></span></div>
+    <div class="level-tabs" role="tablist" aria-label="Niveaux"></div>
+    <div class="level-banner" id="levelBanner"></div>
+    <div class="medal-strip" id="medalStrip"></div>
+    <p id="loadError" class="status hidden" role="alert"></p>
+    <div id="challengeGrid" class="challenge-grid"></div>
+  </section>
+  <section class="workspace hidden" id="workspace" aria-live="polite"></section>
+  <section class="completion hidden" id="completion"></section>
+</main>
+<footer><span>Mission Inférences</span><span>Un défi pour apprendre à justifier sa compréhension.</span><span class="signature" id="creatorSignature"></span></footer>
+<div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal-card admin-card"><button class="modal-close" id="adminClose" aria-label="Fermer">×</button><div id="adminContent"><div class="login-box"><div class="login-emoji" aria-hidden="true">🔐</div><h2 id="adminTitle">Espace administrateur</h2><p class="muted">Saisis ton mot de passe. Les enseignants cochent la case ci-dessous et utilisent leur code (lecture seule).</p><label for="adminPassword">Mot de passe ou code</label><input type="password" id="adminPassword" autocomplete="current-password"><label class="check-row"><input type="checkbox" id="adminTeacherMode"> Je suis enseignant·e (accès en lecture seule)</label><button class="button button-primary full" id="adminLogin">✨ Continuer</button><p id="adminLoginMessage" class="status"></p><p class="security-note">🔒 Le mot de passe est vérifié par le serveur ; il n’est pas enregistré dans ce navigateur.</p></div></div></div></div>
+<button class="comfort-toggle" id="comfortToggle" type="button" aria-label="Réglages de lecture (police, taille, couleurs…)" title="Réglages de lecture">Aa</button>
+<div class="comfort-panel hidden" id="comfortPanel" role="dialog" aria-label="Réglages de lecture"></div>
+<div id="printArea" class="print-only"></div>
+<div id="uiDialog" class="ui-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="uiDialogMsg"><div class="ui-dialog-box"><p id="uiDialogMsg"></p><input id="uiDialogInput" class="hidden" type="text" autocomplete="off" autocapitalize="characters" aria-label="Saisie"><div class="ui-dialog-actions"><button type="button" class="button button-outline" id="uiDialogCancel">Annuler</button><button type="button" class="button button-primary" id="uiDialogOk">OK</button></div></div></div>
+<script src="app.js"></script>
+<script src="access.js"></script>
+<script src="admin.js"></script>
+</body></html>

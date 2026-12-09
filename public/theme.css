@@ -1,0 +1,107 @@
+/* =====================================================================
+   Mission Inférences – habillage élèves : groupe, niveaux, cartes et médailles, accessibilité
+   (chargé après styles.css : ces règles complètent ou remplacent les anciennes)
+   ===================================================================== */
+select{width:100%;border:1px solid #cbd3e2;border-radius:10px;padding:11px 13px;background:#fff;color:var(--ink);font:inherit}
+
+/* ---------- Code du groupe : niveau - école - ville ---------- */
+.group-title{margin:0 0 12px;font-size:20px}
+.group-fields{display:grid;grid-template-columns:1.1fr 1.4fr 1.2fr auto;gap:10px;align-items:end}
+.group-fields label{font-size:13px;margin-bottom:4px}
+.group-fields .button{height:46px}
+.group-summary{display:flex;align-items:center;gap:12px}
+.group-summary .gs-emoji{font-size:28px}
+.group-summary small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.group-summary strong{display:block;font-size:17px;line-height:1.3}
+.group-summary .button{margin-left:auto}
+@media(max-width:760px){.group-fields{grid-template-columns:1fr 1fr}.group-fields .button{grid-column:1/-1}}
+html.embedded .group-fields{grid-template-columns:1fr 1fr}html.embedded .group-fields .button{grid-column:1/-1}
+
+/* ---------- Niveaux : trois parcours colorés ---------- */
+.level-tabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.level-tab{display:flex!important;align-items:center;gap:10px;text-align:left;padding:12px 14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--lc) 40%,#fff);background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.level-tab:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(35,52,91,.12)}
+.level-tab .lt-emoji{font-size:28px;line-height:1}
+.level-tab .lt-text{display:flex;flex-direction:column;min-width:0}
+.level-tab .lt-text strong{font-size:18px;line-height:1.15}
+.level-tab .lt-text small{display:block!important;color:var(--muted);font-weight:700;font-size:12px}
+.level-tab .lt-count{margin-left:auto;font-weight:900;font-size:13px;background:color-mix(in srgb,var(--lc) 16%,#fff);color:var(--lc);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.level-tab.active{background:var(--lc);border-color:var(--lc);color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--lc) 45%,transparent)}
+.level-tab.active .lt-text small{color:rgba(255,255,255,.9)}
+.level-tab.active .lt-count{background:rgba(255,255,255,.25);color:#fff}
+@media(max-width:700px){.level-tab{padding:10px}.level-tab .lt-emoji{display:none}.level-tab .lt-text strong{font-size:15px}.level-tab .lt-count{display:none}}
+html.embedded .level-tabs{gap:6px}html.embedded .level-tab{padding:8px}
+
+.level-banner{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--lc,#3559d8) 11%,#fff);border-left:6px solid var(--lc,#3559d8);border-radius:14px;padding:10px 14px;margin:10px 0 8px}
+.level-banner .lb-emoji{font-size:26px}.level-banner strong{display:block;font-size:17px}.level-banner small{color:var(--muted);font-weight:700}
+.medal-strip{margin:0 0 14px;color:var(--muted);font-size:14px;font-weight:700}
+.medal-strip b{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-left:4px;color:var(--ink)}
+
+/* ---------- Cartes des défis : l'état se voit à la couleur ---------- */
+.challenge-grid .challenge-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:128px;padding:16px 16px 14px;border-radius:18px;border:2px solid var(--line);border-left:8px solid var(--lc,#3559d8);background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.challenge-grid .challenge-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(35,52,91,.14)}
+.challenge-card .number{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--lc,#3559d8)}
+.challenge-card strong{font-size:17px;line-height:1.25}
+.challenge-card small{color:var(--muted);font-weight:700}
+.challenge-card .card-state{margin-top:auto;font-weight:800;font-size:13px;color:var(--lc,#3559d8)}
+.challenge-card .medal{position:absolute;top:8px;right:12px;font-size:34px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.challenge-card.locked{background:#f1f3f7;border-color:#e1e5ee;border-left-color:#c3cad8;opacity:.75}
+.challenge-card.locked .number,.challenge-card.locked .card-state{color:#8a94a8}
+.challenge-card.started{background:#fff8ec;border-color:#f6c77a;border-left-color:#f08a24}
+.challenge-card.started .card-state{color:#c4620a}
+.challenge-card.done{background:linear-gradient(135deg,#e8f8f1,#c9ecdb);border-color:#6cc29a;border-left-color:#2fa36b}
+.challenge-card.done .card-state,.challenge-card.done .number{color:#1d7a50}
+.challenge-card.done.medal-gold{background:linear-gradient(135deg,#fff8d6,#ffe18c);border-color:#e3b53a;border-left-color:#d49a00}
+.challenge-card.done.medal-gold .card-state,.challenge-card.done.medal-gold .number{color:#8a6100}
+.challenge-card.done.medal-silver{background:linear-gradient(135deg,#f6f8fb,#d9dfeb);border-color:#aab3c6;border-left-color:#8794ad}
+.challenge-card.done.medal-silver .card-state,.challenge-card.done.medal-silver .number{color:#4b5873}
+.challenge-card.done.medal-bronze{background:linear-gradient(135deg,#fdf0e3,#ebbd95);border-color:#c98550;border-left-color:#b9692f}
+.challenge-card.done.medal-bronze .card-state,.challenge-card.done.medal-bronze .number{color:#8a4a17}
+
+.level-pill{background:color-mix(in srgb,var(--lc,#3559d8) 14%,#fff)!important;color:var(--lc,#3559d8)!important}
+.feedback.medal-won{display:flex;align-items:center;gap:16px}
+.big-medal{font-size:56px;line-height:1;animation:medalPop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes medalPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.big-medal{animation:none}.level-tab,.challenge-card{transition:none}}
+
+/* ---------- Accessibilité : panneau de réglages ---------- */
+.comfort-toggle{width:50px;height:50px;font-size:18px}
+.comfort-panel{display:block!important;width:min(94vw,400px);max-height:78vh;overflow:auto;padding:16px 18px;border-radius:20px;left:14px;bottom:72px}
+.comfort-panel.hidden{display:none!important}
+.a11y-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.a11y-head strong{font-size:17px}
+.a11y-close{border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:var(--muted)}
+.comfort-panel section{margin:12px 0}
+.comfort-panel h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-size:14px}
+.comfort-panel output{font-weight:800;color:var(--blue);font-size:13px}
+.comfort-panel input[type=range]{width:100%;padding:0;border:0;accent-color:var(--blue);background:transparent}
+.a11y-fonts,.a11y-themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.a11y-themes{grid-template-columns:repeat(3,1fr)}
+.a11y-fonts button,.a11y-themes button{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 6px;cursor:pointer;font-weight:700;font-size:14px}
+.a11y-themes button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:18px;font-weight:900}
+.a11y-themes small{font-size:11px;font-weight:700}
+.a11y-fonts button.active,.a11y-themes button.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(53,89,216,.22)}
+.a11y-custom{display:flex;gap:14px;margin-top:8px}.a11y-custom label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px}
+.a11y-custom input[type=color]{width:44px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.a11y-preview{margin:12px 0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-family:var(--a-font,inherit);font-size:calc(18px*var(--a-k,1));line-height:var(--a-lh,1.7);letter-spacing:var(--a-ls,0);word-spacing:var(--a-ws,0);background:var(--a-bg,#fff);color:var(--a-fg,#202b46)}
+
+/* ---------- Accessibilité : application aux textes à lire ---------- */
+html.a11y-font body,html.a11y-font button,html.a11y-font input,html.a11y-font textarea,html.a11y-font select{font-family:var(--a-font)}
+.reading-text{position:relative}
+html{--a-base:20px}html.embedded{--a-base:17px}
+html.a11y-size .reading-text,html.a11y-size .question-box h3{font-size:calc(var(--a-base)*var(--a-k))}
+html.a11y-size .question-box textarea{font-size:calc(17px*var(--a-k))}
+html.a11y-size .feedback,html.a11y-size .hint,html.a11y-size .selection-help,html.a11y-size .ai-note{font-size:calc(15px*var(--a-k))}
+html.a11y-size .workspace-head h2{font-size:calc(28px*var(--a-k))}
+html.a11y-size .challenge-card strong{font-size:calc(17px*var(--a-k))}
+html.a11y-lh .reading-text,html.a11y-lh .question-box,html.a11y-lh .hint,html.a11y-lh .feedback,html.a11y-lh .workspace-head p{line-height:var(--a-lh)}
+html.a11y-ls #workspace,html.a11y-ls .challenge-grid,html.a11y-ls .group-panel{letter-spacing:var(--a-ls)}
+html.a11y-ws #workspace,html.a11y-ws .challenge-grid,html.a11y-ws .group-panel{word-spacing:var(--a-ws)}
+html.a11y-colors #workspace{background:var(--a-bg);color:var(--a-fg)}
+html.a11y-colors #workspace h2,html.a11y-colors #workspace h3,html.a11y-colors #workspace .muted,html.a11y-colors #workspace .selection-help,html.a11y-colors #workspace .ai-note,html.a11y-colors #workspace strong{color:var(--a-fg)}
+html.a11y-colors .reading-text{background:var(--a-bg);color:var(--a-fg);border:2px solid var(--a-fg)}
+html.a11y-colors .question-box{background:color-mix(in srgb,var(--a-bg) 90%,var(--a-fg) 10%);color:var(--a-fg)}
+html.a11y-colors .question-box textarea{background:var(--a-bg);color:var(--a-fg);border:2px solid var(--a-fg)}
+html.a11y-colors .word.selected{background:var(--a-fg)!important;color:var(--a-bg)!important;box-shadow:none}
+html.a11y-colors .hint,html.a11y-colors .feedback{background:var(--a-bg);color:var(--a-fg);border:2px solid var(--a-fg)}
+.read-ruler{position:absolute;left:0;right:0;height:2.4em;pointer-events:none;background:rgba(255,213,79,.28);border-top:2px solid rgba(240,138,36,.6);border-bottom:2px solid rgba(240,138,36,.6);z-index:1}
